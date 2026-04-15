@@ -1,11 +1,298 @@
-# WP Gutenberg Masterclass — Complete Learning Guide
+# WP Gutenberg Masterclass
+
+A production-ready WordPress Gutenberg block plugin demonstrating VIP-grade coding standards, real-world API integration, dynamic server-rendered blocks, and advanced React/block editor patterns. Built for both **learning** and **production** use.
+
+---
+
+## Table of Contents
+
+- [Features](#features)
+- [Included Blocks](#included-blocks)
+- [Requirements](#requirements)
+- [Installation](#installation)
+  - [Option 1 — Manual Install (ZIP)](#option-1--manual-install-zip)
+  - [Option 2 — Clone from Git](#option-2--clone-from-git)
+- [Development Setup](#development-setup)
+- [Build Commands](#build-commands)
+- [Project Structure](#project-structure)
+- [How It Works](#how-it-works)
+- [Coding Standards](#coding-standards)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
+
+## Features
+
+- **4 custom Gutenberg blocks** covering static, dynamic, API-driven, and media-upload patterns
+- **WordPress VIP standards** — sanitization, escaping, capability checks, and secure HTTP requests throughout
+- **Modern React patterns** — `useSelect`, `useEffect`, `AbortController`, controlled components
+- **REST API proxy** — server-side GitHub API integration with transient caching
+- **Fully translatable** — all user-facing strings wrapped in i18n functions
+- **PHP 8.1+** type declarations and strict typing
+
+---
+
+## Included Blocks
+
+| Block | Type | Description |
+|-------|------|-------------|
+| **Callout** | Static | Rich-text callout box with customizable style, icon, and colors via Inspector Controls |
+| **Posts Grid** | Dynamic | Server-rendered post grid with category filter, column layout, and excerpt/date toggles |
+| **GitHub Card** | API (Hybrid Static) | Fetches a GitHub profile via a REST proxy, caches data, and renders a static card on the frontend |
+| **Media Card** | Static | Image/media upload block using `wp.media` with VIP-compliant `MediaUpload` component |
+
+---
+
+## Requirements
+
+| Dependency | Version |
+|------------|---------|
+| WordPress | 6.4 or higher |
+| PHP | 8.1 or higher |
+| Node.js | 18.x or higher (for development) |
+| npm | 9.x or higher (for development) |
+
+---
+
+## Installation
+
+### Option 1 — Manual Install (ZIP)
+
+1. Download or clone the repository
+2. Run the build step (see [Development Setup](#development-setup)) to generate the `build/` directory
+3. Zip the entire `wp-gutenberg-masterclass/` folder (including `build/` but excluding `node_modules/`)
+4. In your WordPress admin, go to **Plugins → Add New → Upload Plugin**
+5. Upload the ZIP file and click **Install Now**
+6. Click **Activate**
+
+### Option 2 — Clone from Git
+
+```bash
+# Navigate to your WordPress plugins directory
+cd /path/to/wordpress/wp-content/plugins/
+
+# Clone the repository
+git clone https://github.com/yudhisthirnahar/wp-gutenberg-masterclass.git
+
+# Enter the plugin directory
+cd wp-gutenberg-masterclass
+
+# Install dependencies
+npm install
+
+# Build the blocks
+npm run build
+```
+
+Then activate the plugin from **Plugins** in your WordPress admin dashboard.
+
+---
+
+## Development Setup
+
+### 1. Install Node.js dependencies
+
+```bash
+cd wp-content/plugins/wp-gutenberg-masterclass
+npm install
+```
+
+### 2. Build for production
+
+```bash
+npm run build
+```
+
+This compiles all source files from `blocks/` into optimized assets in `build/`.
+
+### 3. Start development mode (watch)
+
+```bash
+npm run start
+```
+
+This watches for file changes in `blocks/` and automatically recompiles. Use this during active development — reload the block editor to see your changes.
+
+### 4. Activate the plugin
+
+Go to **WordPress Admin → Plugins** and activate **WP Gutenberg Masterclass**.
+
+> **Note:** The blocks will **not** appear in the editor unless you run `npm run build` (or `npm run start`) first. The plugin reads compiled assets from the `build/` directory.
+
+---
+
+## Build Commands
+
+| Command | Description |
+|---------|-------------|
+| `npm run build` | Compile all blocks for production (minified, optimized) |
+| `npm run start` | Watch mode — recompiles on every file change |
+| `npm run lint:js` | Lint JavaScript files using WordPress coding standards |
+| `npm run lint:css` | Lint CSS/SCSS files using WordPress coding standards |
+| `npm run format` | Auto-format source files |
+| `npm run packages-update` | Update `@wordpress/*` packages to latest versions |
+
+---
+
+## Project Structure
+
+```
+wp-gutenberg-masterclass/
+├── wp-gutenberg-masterclass.php   ← Main plugin file (PHP entry point)
+├── package.json                   ← npm config & build scripts
+├── .gitignore                     ← Ignores node_modules/ and build/
+│
+├── blocks/                        ← SOURCE files (what you edit)
+│   ├── callout/
+│   │   ├── block.json             ← Block metadata (source of truth)
+│   │   ├── index.js               ← Block registration entry point
+│   │   ├── edit.js                ← Editor component (React)
+│   │   ├── save.js                ← Frontend save output
+│   │   └── style.css              ← Shared styles (editor + frontend)
+│   ├── posts-grid/
+│   │   ├── block.json
+│   │   ├── index.js
+│   │   ├── edit.js
+│   │   └── style.css
+│   ├── github-card/
+│   │   ├── block.json
+│   │   ├── index.js
+│   │   ├── edit.js
+│   │   ├── save.js
+│   │   └── style.css
+│   └── media-card/
+│       ├── block.json
+│       ├── index.js
+│       ├── edit.js
+│       ├── save.js
+│       └── style.css
+│
+├── build/                         ← COMPILED output (auto-generated)
+│   ├── callout/
+│   │   ├── index.js
+│   │   ├── index.asset.php
+│   │   ├── style-index.css
+│   │   └── block.json
+│   └── ...
+│
+└── node_modules/                  ← npm dependencies (not committed)
+```
+
+---
+
+## How It Works
+
+### Static Blocks (Callout, Media Card)
+
+```
+Author edits in editor → save() generates HTML → HTML stored in post_content → Visitor sees stored HTML
+```
+
+The `save()` function runs in the editor and its output is saved directly into the WordPress database. No PHP is involved on the frontend.
+
+### Dynamic Blocks (Posts Grid)
+
+```
+Author configures settings → Attributes saved as JSON → On page load, PHP render_callback() runs → Fresh HTML generated
+```
+
+The block's PHP `render_callback` runs on every page view, querying the database for the latest posts. Content is always fresh.
+
+### API Blocks (GitHub Card)
+
+```
+Editor: User enters username → useEffect triggers → apiFetch calls WP REST proxy
+→ PHP proxy calls GitHub API → Response cached in transient → Data saved to block attributes
+Frontend: save() reads cached data from attributes → Renders static HTML (no JS needed)
+```
+
+The REST proxy (`/wp-json/wp-gutenberg-masterclass/v1/github-user/<username>`) handles CORS, caching (1 hour), and rate limiting.
+
+---
+
+## Coding Standards
+
+This plugin follows **WordPress VIP coding standards**:
+
+- ✅ `defined( 'ABSPATH' ) || exit;` at the top of every PHP file
+- ✅ All input sanitized — `absint()`, `sanitize_text_field()`, `wp_kses_post()`
+- ✅ All output escaped — `esc_html()`, `esc_attr()`, `esc_url()`
+- ✅ No raw SQL — uses `WP_Query` and `get_posts()` exclusively
+- ✅ HTTP requests via `wp_safe_remote_get()` only
+- ✅ REST endpoints protected with `current_user_can()` capability checks
+- ✅ All strings wrapped in translation functions (`__()`, `esc_html__()`)
+- ✅ Transient-based caching for external API responses
+
+---
+
+## Troubleshooting
+
+### Blocks don't appear in the editor
+
+- Make sure you've run `npm run build` — the plugin loads compiled assets from the `build/` directory.
+- Check that the plugin is activated in **Plugins → Installed Plugins**.
+- Enable `WP_DEBUG` in `wp-config.php` and check for errors:
+  ```php
+  define( 'WP_DEBUG', true );
+  define( 'WP_DEBUG_LOG', true );
+  ```
+
+### `npm run build` fails
+
+- Ensure Node.js 18+ is installed: `node --version`
+- Delete `node_modules/` and reinstall:
+  ```bash
+  rm -rf node_modules package-lock.json
+  npm install
+  npm run build
+  ```
+
+### GitHub Card block shows "Error fetching data"
+
+- Verify you are logged in to WordPress (the REST endpoint requires `edit_posts` capability).
+- Check the GitHub username is valid.
+- GitHub API has a rate limit of 60 requests/hour for unauthenticated requests. Cached responses refresh every hour.
+
+### PHP version error on activation
+
+The plugin requires PHP 8.1 or higher. Check your PHP version:
+```bash
+php --version
+```
+
+---
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/my-feature`
+3. Install dependencies: `npm install`
+4. Start dev mode: `npm run start`
+5. Make your changes in the `blocks/` directory
+6. Lint your code: `npm run lint:js && npm run lint:css`
+7. Build for production: `npm run build`
+8. Commit and push your changes
+9. Open a Pull Request
+
+---
+
+## License
+
+This plugin is licensed under the [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html).
+
+---
+---
+
+# Complete Learning Guide
 
 > A production-ready reference plugin following WordPress VIP standards.
 > This guide documents every concept, pattern, pitfall, and best practice demonstrated in the code.
 
 ---
 
-## Table of Contents
+## Table of Contents — Learning Guide
 
 1. [Plugin Architecture & VIP Standards](#1-plugin-architecture--vip-standards)
 2. [Block Registration & block.json](#2-block-registration--blockjson)
@@ -16,7 +303,7 @@
 7. [Data Flow Deep Dive](#7-data-flow-deep-dive)
 8. [Common Mistakes & How to Avoid Them](#8-common-mistakes--how-to-avoid-them)
 9. [Tips & Tricks](#9-tips--tricks)
-10. [Setup & Build Instructions](#10-setup--build-instructions)
+10. [What `npm run build` Does](#10-what-npm-run-build-does)
 11. [WordPress VIP Checklist](#11-wordpress-vip-checklist)
 
 ---
@@ -29,7 +316,7 @@
 wp-gutenberg-masterclass/
 ├── wp-gutenberg-masterclass.php   ← Main plugin file (PHP entry point)
 ├── package.json                   ← NPM config (@wordpress/scripts)
-├── LEARNING_GUIDE.md              ← This document
+├── README.md                      ← This document
 │
 ├── blocks/                        ← SOURCE files (what you write)
 │   ├── callout/
@@ -973,25 +1260,7 @@ registerBlockType('my-plugin/my-block', {
 
 ---
 
-## 10. Setup & Build Instructions
-
-### Installation
-
-```bash
-# 1. Clone/copy the plugin to your WordPress plugins directory
-cp -r wp-gutenberg-masterclass /path/to/wp-content/plugins/
-
-# 2. Install dependencies
-cd /path/to/wp-content/plugins/wp-gutenberg-masterclass
-npm install
-
-# 3. Build the JavaScript
-npm run build        # Production build (minified)
-# OR
-npm run start        # Development mode (watch + rebuilds on file change)
-```
-
-### What `npm run build` Does
+## 10. What `npm run build` Does
 
 `@wordpress/scripts` runs webpack configured for WordPress blocks:
 
@@ -1012,14 +1281,6 @@ build/
 ```
 
 WordPress uses `*.asset.php` to auto-enqueue the right dependencies (no manual `wp_register_script` needed when using `register_block_type()` with a directory path).
-
-### Linting
-
-```bash
-npm run lint:js    # ESLint (WordPress coding standards)
-npm run lint:css   # Stylelint
-npm run format     # Prettier formatting
-```
 
 ---
 
