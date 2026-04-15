@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wp-gutenberg-masterclass/media-card",
+	"version": "1.0.0",
+	"title": "Media Card",
+	"category": "design",
+	"icon": "format-image",
+	"description": "A media card block that demonstrates uploading or selecting an image from the WordPress media library securely.",
+	"keywords": [ "image", "media", "card", "upload" ],
+	"textdomain": "wp-gutenberg-masterclass",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"mediaId": {
+			"type": "number",
+			"default": 0
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"mediaAlt": {
+			"type": "string",
+			"default": ""
+		},
+		"title": {
+			"type": "string",
+			"source": "html",
+			"selector": ".media-card__title",
+			"default": ""
+		},
+		"description": {
+			"type": "string",
+			"source": "html",
+			"selector": ".media-card__description",
+			"default": ""
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css"
+}

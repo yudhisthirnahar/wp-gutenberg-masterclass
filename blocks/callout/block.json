@@ -1,0 +1,69 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wp-gutenberg-masterclass/callout",
+	"version": "1.0.0",
+	"title": "Callout Box",
+	"category": "text",
+	"icon": "megaphone",
+	"description": "A styled callout box with a type (info, warning, success, error), a title, and rich text content. Demonstrates static blocks, RichText, InspectorControls, and attributes.",
+	"keywords": [ "callout", "alert", "notice", "info", "warning" ],
+	"textdomain": "wp-gutenberg-masterclass",
+
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": false
+		},
+		"spacing": {
+			"padding": true,
+			"margin": [ "top", "bottom" ]
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"__experimentalBorder": {
+			"radius": true,
+			"width": true,
+			"color": true,
+			"style": true
+		}
+	},
+
+	"attributes": {
+		"calloutType": {
+			"type": "string",
+			"default": "info",
+			"enum": [ "info", "warning", "success", "error" ]
+		},
+		"title": {
+			"type": "string",
+			"default": "",
+			"source": "html",
+			"selector": ".callout__title"
+		},
+		"content": {
+			"type": "string",
+			"default": "",
+			"source": "html",
+			"selector": ".callout__content"
+		},
+		"showIcon": {
+			"type": "boolean",
+			"default": true
+		},
+		"iconPosition": {
+			"type": "string",
+			"default": "left",
+			"enum": [ "left", "top" ]
+		}
+	},
+
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style-index.css"
+}

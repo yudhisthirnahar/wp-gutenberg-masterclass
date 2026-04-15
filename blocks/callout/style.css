@@ -1,0 +1,96 @@
+/**
+ * Callout Block Styles
+ *
+ * This file is loaded on BOTH the frontend AND the editor.
+ * Use it for styles that should look the same in both contexts.
+ *
+ * For editor-only adjustments (like placeholder text colors, selection states),
+ * use editor.css — it's only loaded in the block editor.
+ *
+ * WORDPRESS VIP CSS STANDARDS:
+ * - Scope all rules under .wp-block-[namespace]-[block-name] (auto-generated class)
+ *   OR use a custom scoping class you add via useBlockProps.
+ * - Avoid global selectors (body, h1, etc.) — they bleed into other blocks.
+ * - Use CSS custom properties (--wp--preset--color--*) for theme compatibility.
+ * - Don't hardcode pixel font sizes — use fluid typography where possible.
+ * - Use logical properties (padding-inline, margin-block) for RTL support.
+ */
+
+.callout {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	padding: 1.25rem 1.5rem;
+	border-radius: 6px;
+	border-left: 4px solid currentColor;
+	font-size: 0.95rem;
+	line-height: 1.6;
+	margin-block: 1.5rem;
+}
+
+/* Icon-position: top variant */
+.callout--icon-top {
+	flex-direction: column;
+}
+
+.callout--icon-top .callout__icon {
+	font-size: 1.5rem;
+}
+
+/* Type variants — color theming */
+.callout--info {
+	background-color: #e7f3fe;
+	border-color: #2196f3;
+	color: #1565c0;
+}
+
+.callout--warning {
+	background-color: #fff8e1;
+	border-color: #ff9800;
+	color: #e65100;
+}
+
+.callout--success {
+	background-color: #e8f5e9;
+	border-color: #4caf50;
+	color: #1b5e20;
+}
+
+.callout--error {
+	background-color: #fce4ec;
+	border-color: #f44336;
+	color: #b71c1c;
+}
+
+/* Icon */
+.callout__icon {
+	font-size: 1.25rem;
+	flex-shrink: 0; /* Prevent icon from shrinking when content is long */
+	line-height: 1.4;
+}
+
+/* Body */
+.callout__body {
+	flex: 1;
+	min-width: 0; /* Fix: flex children can overflow if min-width: auto */
+}
+
+.callout__title {
+	margin: 0 0 0.25rem;
+	font-size: 1em;
+	font-weight: 700;
+	color: inherit;
+}
+
+.callout__content {
+	margin: 0;
+	color: inherit;
+}
+
+/* Responsive: stack on small screens */
+@media ( max-width: 600px ) {
+	.callout {
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+}

@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wp-gutenberg-masterclass/github-card",
+	"version": "1.0.0",
+	"title": "GitHub Profile Card",
+	"category": "embed",
+	"icon": "admin-generic",
+	"description": "Displays a GitHub user's profile card with avatar, bio, and stats. Demonstrates useEffect with AbortController cleanup, apiFetch, loading/error states, useRef to prevent stale closures, and the REST API proxy pattern.",
+	"keywords": [ "github", "profile", "developer", "card", "api" ],
+	"textdomain": "wp-gutenberg-masterclass",
+
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"padding": true,
+			"margin": [ "top", "bottom" ]
+		}
+	},
+
+	"attributes": {
+		"username": {
+			"type": "string",
+			"default": ""
+		},
+		"showBio": {
+			"type": "boolean",
+			"default": true
+		},
+		"showStats": {
+			"type": "boolean",
+			"default": true
+		},
+		"showLocation": {
+			"type": "boolean",
+			"default": true
+		},
+		"cachedData": {
+			"type": "object",
+			"default": null
+		}
+	},
+
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

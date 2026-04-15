@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wp-gutenberg-masterclass/posts-grid",
+	"version": "1.0.0",
+	"title": "Posts Grid",
+	"category": "widgets",
+	"icon": "grid-view",
+	"description": "A dynamic grid of recent posts with thumbnail, title, date, and excerpt. Demonstrates dynamic blocks (PHP render callback), useSelect with @wordpress/core-data, and editor preview patterns.",
+	"keywords": [ "posts", "grid", "recent", "blog", "articles" ],
+	"textdomain": "wp-gutenberg-masterclass",
+
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"padding": true,
+			"margin": [ "top", "bottom" ]
+		}
+	},
+
+	"attributes": {
+		"postCount": {
+			"type": "integer",
+			"default": 3,
+			"minimum": 1,
+			"maximum": 12
+		},
+		"categoryId": {
+			"type": "integer",
+			"default": 0
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"default": true
+		},
+		"showDate": {
+			"type": "boolean",
+			"default": true
+		},
+		"showThumbnail": {
+			"type": "boolean",
+			"default": true
+		},
+		"columns": {
+			"type": "integer",
+			"default": 3,
+			"minimum": 1,
+			"maximum": 4
+		}
+	},
+
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

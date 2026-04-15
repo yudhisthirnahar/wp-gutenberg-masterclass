@@ -1,0 +1,27 @@
+{
+	"name": "wp-gutenberg-masterclass",
+	"version": "1.0.0",
+	"description": "Comprehensive Gutenberg block plugin for learning",
+	"scripts": {
+		"build": "wp-scripts build --webpack-src-dir=blocks",
+		"start": "wp-scripts start --webpack-src-dir=blocks",
+		"lint:js": "wp-scripts lint-js",
+		"lint:css": "wp-scripts lint-style",
+		"format": "wp-scripts format",
+		"packages-update": "wp-scripts packages-update"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^31.7.0"
+	},
+	"wpScriptsConfig": {
+		"entry": {
+			"callout/index": "./blocks/callout/index.js",
+			"posts-grid/index": "./blocks/posts-grid/index.js",
+			"github-card/index": "./blocks/github-card/index.js",
+			"media-card/index": "./blocks/media-card/index.js"
+		},
+		"output": {
+			"path": "build"
+		}
+	}
+}

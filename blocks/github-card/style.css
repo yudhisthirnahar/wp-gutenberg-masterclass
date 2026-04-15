@@ -1,0 +1,135 @@
+/**
+ * GitHub Profile Card — Styles
+ */
+
+.github-card {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Placeholder (idle state) */
+.github-card__placeholder {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 3rem 2rem;
+	border: 2px dashed #ccc;
+	border-radius: 12px;
+	text-align: center;
+	color: #666;
+	background: #fafafa;
+}
+
+.github-card__placeholder-icon {
+	font-size: 3rem;
+	display: block;
+	margin-bottom: 1rem;
+}
+
+/* Loading state */
+.github-card__loading {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 2rem;
+	gap: 0.75rem;
+	color: #555;
+}
+
+/* Profile card */
+.github-card__profile {
+	border: 1px solid #e1e4e8;
+	border-radius: 12px;
+	padding: 1.5rem;
+	background: #ffffff;
+	max-width: 400px;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* Header: avatar + name/login */
+.github-card__header {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.github-card__avatar {
+	border-radius: 50%;
+	width: 80px;
+	height: 80px;
+	object-fit: cover;
+	border: 2px solid #e1e4e8;
+}
+
+.github-card__identity {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.github-card__name {
+	margin: 0;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #24292e;
+}
+
+.github-card__login {
+	color: #0366d6;
+	text-decoration: none;
+	font-size: 0.9rem;
+}
+
+.github-card__login:hover {
+	text-decoration: underline;
+}
+
+.github-card__bio {
+	color: #586069;
+	font-size: 0.9rem;
+	line-height: 1.5;
+	margin: 0 0 0.75rem;
+}
+
+.github-card__location {
+	color: #586069;
+	font-size: 0.85rem;
+	margin: 0 0 0.75rem;
+}
+
+/* Stats row */
+.github-card__stats {
+	display: flex;
+	gap: 1.5rem;
+	border-top: 1px solid #e1e4e8;
+	padding-top: 1rem;
+	margin-top: 0.75rem;
+}
+
+.github-card__stat {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+}
+
+.github-card__stat-value {
+	font-weight: 700;
+	font-size: 1rem;
+	color: #24292e;
+}
+
+.github-card__stat-label {
+	font-size: 0.75rem;
+	color: #586069;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.github-card__website {
+	display: block;
+	font-size: 0.85rem;
+	color: #0366d6;
+	margin-top: 0.75rem;
+	word-break: break-all;
+}
